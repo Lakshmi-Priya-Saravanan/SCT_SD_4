@@ -24,6 +24,9 @@ in a CSV file.
    --module-path "C:\Program Files\Java\javafx-sdk-21.0.10\lib" --add-modules javafx.controls
 4. Run MainApp.java
 
+# Note
+For reliability and demonstration purposes, the application processes locally stored HTML files representing e-commerce pages instead of live websites.
+
 
 ## Author
 Lakshmi Priya Saravanan
