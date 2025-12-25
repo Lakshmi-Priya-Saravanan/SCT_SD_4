@@ -2,33 +2,41 @@ package app;
 
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.io.File;
+import java.io.FileWriter;
 
 public class ProductScraper {
 
-    public List<String[]> extractProducts(String url) throws Exception {
-        List<String[]> products = new ArrayList<>();
+    public static void extractProducts(String filePath) {
 
-        Document doc = Jsoup.connect(url).get();
+        try {
+            File inputFile = new File(filePath);
+            Document doc = Jsoup.parse(inputFile, "UTF-8");
 
-        Elements names = doc.select(".product-name");
-        Elements prices = doc.select(".product-price");
-        Elements ratings = doc.select(".product-rating");
+            Elements products = doc.select(".product");
 
-        int count = Math.min(names.size(),
-                Math.min(prices.size(), ratings.size()));
+            FileWriter writer = new FileWriter("products.csv");
+            writer.append("Name,Price,Rating\n");
 
-        for (int i = 0; i < count; i++) {
-            products.add(new String[]{
-                    names.get(i).text(),
-                    prices.get(i).text(),
-                    ratings.get(i).text()
-            });
+            for (Element product : products) {
+                String name = product.select(".name").text();
+                String price = product.select(".price").text();
+                String rating = product.select(".rating").text();
+
+                writer.append(name).append(",");
+                writer.append(price).append(",");
+                writer.append(rating).append("\n");
+            }
+
+            writer.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-        return products;
     }
 }
+
 
